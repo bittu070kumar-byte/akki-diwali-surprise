@@ -1,98 +1,104 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#081426">
-<meta name="description" content="A little Diwali surprise, made with love for Akki.">
-<title>Happy Diwali, Akki</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little Something for You ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-<canvas id="realFireworksCanvas" aria-hidden="true"></canvas>
-<audio id="song" preload="none" loop><source src="udi-udi-jaye.mp3" type="audio/mpeg"></audio>
-<div class="music-control" id="musicControl"><button id="musicToggle" type="button">Pause music</button></div>
+  <div class="snow" aria-hidden="true"></div>
 
-<main class="page">
-<header class="hero" id="welcome">
-  <div>
-    <div class="eyebrow">A little light, just for you</div>
-    <h1>Happy Diwali,<br>Akki</h1>
-    <div class="goldline"></div>
-    <p>Some lights make a home beautiful. Some people make the whole world feel brighter.</p>
-    <button class="btn" id="begin" type="button">Tap to begin</button>
-    <div class="music-note" id="musicNote">Your song is waiting.</div>
-  </div>
-</header>
+  <main class="page">
+    <section class="intro" id="intro">
+      <div class="tiny-heart">♡</div>
+      <p class="eyebrow">A LITTLE DECEMBER SURPRISE</p>
+      <h1>Hey, you<span class="pink">.</span></h1>
+      <p class="intro-copy">I have a little something for you.<br>And no, you don't get to guess. Not yet.</p>
+      <button class="main-button" id="revealButton">Open your surprise <span>♡</span></button>
+      <p class="small-note">A tiny surprise, just for you.</p>
+    </section>
 
-<section id="lyrics">
-  <div class="kicker">A little song for you</div>
-  <h2>Because you make life brighter</h2>
-  <div class="lyrics"><span>मेरे जीवन के गले में,</span><span>तेरा प्यार ही तो मेरा धन है,</span><span>तू हैं तो धनवान हूँ मैं</span></div>
-</section>
+    <section class="surprise hidden" id="surprise">
+      <p class="eyebrow">3RD DECEMBER</p>
+      <h2>This one's <em>for you.</em></h2>
+      <p class="date-line">A little something to make your December warmer.</p>
 
-<section id="diyas">
-  <div class="kicker">A little light, a little mischief</div>
-  <h2>Light a diya</h2>
-  <p class="intro">Tap each diya and let a little warmth find its way in.</p>
-  <div class="diya-stage" id="diyaStage">
-    <div class="diya-wrap"><button class="diya-button" type="button" aria-label="Light diya 1"><span class="diya"></span></button><div class="tease"></div></div>
-    <div class="diya-wrap"><button class="diya-button" type="button" aria-label="Light diya 2"><span class="diya"></span></button><div class="tease"></div></div>
-    <div class="diya-wrap"><button class="diya-button" type="button" aria-label="Light diya 3"><span class="diya"></span></button><div class="tease"></div></div>
-    <div class="diya-wrap"><button class="diya-button" type="button" aria-label="Light diya 4"><span class="diya"></span></button><div class="tease"></div></div>
-    <div class="diya-wrap"><button class="diya-button" type="button" aria-label="Light diya 5"><span class="diya"></span></button><div class="tease"></div></div>
-    <div class="diya-wrap"><button class="diya-button" type="button" aria-label="Light diya 6"><span class="diya"></span></button><div class="tease"></div></div>
-  </div>
-  <div class="controls"><button class="btn" id="lightAll" type="button">Light all</button><button class="btn secondary" id="turnOff" type="button">Turn off</button></div>
-</section>
+      <div class="gift-card">
+        <div class="sparkle sparkle-one">✦</div>
+        <div class="sparkle sparkle-two">✧</div>
+        <svg class="hoodie" viewBox="0 0 360 330" role="img" aria-label="Illustration of a pink hoodie">
+          <defs>
+            <linearGradient id="hoodiePink" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffc4d5"/>
+              <stop offset="100%" stop-color="#e98eae"/>
+            </linearGradient>
+            <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#a94f70" flood-opacity=".18"/>
+            </filter>
+          </defs>
+          <g filter="url(#softShadow)">
+            <path d="M126 70 C130 35 151 20 180 20 C209 20 230 35 234 70 L265 88 L316 130 L280 205 L247 185 L239 300 L121 300 L113 185 L80 205 L44 130 L95 88 Z"
+              fill="url(#hoodiePink)" stroke="#d77f9e" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M126 70 C137 93 154 105 180 105 C206 105 223 93 234 70 C222 51 204 42 180 42 C156 42 138 51 126 70Z"
+              fill="#f7a9c1" stroke="#d77f9e" stroke-width="3"/>
+            <path d="M126 70 C130 111 148 133 180 133 C212 133 230 111 234 70"
+              fill="none" stroke="#d77f9e" stroke-width="3"/>
+            <path d="M160 106 L155 159 M200 106 L205 159" stroke="#b85e80" stroke-width="3" stroke-linecap="round"/>
+            <path d="M142 216 Q180 238 218 216 L214 258 Q180 277 146 258Z"
+              fill="#f5a9c1" stroke="#d77f9e" stroke-width="2.5"/>
+            <path d="M121 300 L239 300" stroke="#d77f9e" stroke-width="4"/>
+            <path d="M51 134 L82 194 M309 134 L278 194" stroke="#f8d0dc" stroke-width="4" opacity=".8"/>
+            <path d="M180 169 C170 158 153 167 160 180 C165 189 180 198 180 198 C180 198 195 189 200 180 C207 167 190 158 180 169Z"
+              fill="#fff0f4" opacity=".95"/>
+          </g>
+        </svg>
+        <p class="gift-caption">Something soft, pink &amp; picked with you in mind.</p>
+      </div>
 
-<section id="fireworks">
-  <div class="kicker">Let the night sparkle</div><h2>A little celebration</h2>
-  <p class="intro">Choose your favourite and watch the Diwali sky come alive.</p>
-  <div class="cracker-grid">
-    <button class="cracker" data-fire="phuljhari" type="button">Phuljhari</button>
-    <button class="cracker" data-fire="rocket" type="button">Rocket</button>
-    <button class="cracker" data-fire="skyshot" type="button">Sky shot</button>
-    <button class="cracker" data-fire="finale" type="button">Grand finale</button>
-  </div>
-  <div class="burst" id="burst" aria-live="polite"></div>
-</section>
+      <div class="message">
+        <p class="message-heading">A little note</p>
+        <p>
+          This is for you on 3rd of December. A little something to keep you warm,
+          especially when I'm not around. Wear it whenever you feel like it —
+          and maybe think of me once in a while.
+        </p>
+        <p class="tease">
+          And yes, this officially gives you permission to steal my hoodies too.
+          Just don't make it a habit. Actually… never mind.
+        </p>
+      </div>
 
-<section id="message">
-  <div class="kicker">Just one more thing</div><h2>A message for you</h2>
-  <p class="intro">Whenever you're ready, there's something I wanted you to read.</p>
-  <button class="btn" id="openMessage" type="button">Open your Diwali message</button>
-  <article class="message-card" id="messageCard">
-    <p>Happy Diwali, Akki. I wish I could be there beside you today, watching every little diya light up and seeing that smile of yours. Even from wherever I am, you make my world feel warmer and brighter. I may tease you all the time, but behind every silly joke is someone who cares about you more than words can explain. May this Diwali bring you peace, happiness, beautiful surprises, and everything your heart quietly wishes for. And no matter how many lights shine tonight, you will always be my favourite one. Happy Diwali.</p>
-    <div class="signature">With all my warmth</div>
-  </article>
+      <div class="music-card">
+        <div class="music-icon">♫</div>
+        <div class="music-copy">
+          <p class="music-label">A song for the date</p>
+          <h3>Heather</h3>
+          <p>Conan Gray</p>
+        </div>
+        <button class="listen-button" id="listenButton">Tap to listen ♡</button>
+        <div class="spotify-player hidden" id="spotifyPlayer">
+          <iframe
+            title="Heather by Conan Gray on Spotify"
+            src="https://open.spotify.com/embed/track/4xqrdfXkTW4T0RauPLv3WA?utm_source=generator"
+            width="100%"
+            height="152"
+            frameborder="0"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy">
+          </iframe>
+        </div>
+        <p class="lyric">“I still remember, third of December.”</p>
+      </div>
 
-  <div class="memory-invitation" id="memoryInvitation" hidden>
-    <p class="memory-invitation-text">There's one more little surprise waiting for you.</p>
-    <button class="btn" id="revealMemories" type="button" aria-expanded="false" aria-controls="memoryReveal">Tap to reveal your surprise</button>
-  </div>
-  <div class="memory-reveal" id="memoryReveal" aria-hidden="true">
-    <div class="memory-heading">
-      <div class="kicker">A little surprise after your note</div>
-      <h2>Our Diwali moments</h2>
-      <p class="intro">A few moments I'd love to keep close, even from far away.</p>
-    </div>
-    <div class="memory-gallery">
-      <figure class="memory-photo">
-        <div class="photo-frame"><img src="diwali-memory-1.webp" alt="A couple celebrating Diwali together with sparklers" loading="lazy"></div>
-        <figcaption>A little sparkle, a lot of warmth.</figcaption>
-      </figure>
-      <figure class="memory-photo">
-        <div class="photo-frame"><img src="diwali-memory-2.webp" alt="A couple lighting a Diwali sparkler together" loading="lazy"></div>
-        <figcaption>My favourite kind of celebration.</figcaption>
-      </figure>
-    </div>
-  </div>
+      <p class="ending">Happy December 3rd. Stay warm, okay? ♡</p>
+    </section>
+  </main>
 
-</section>
-<footer>May your days always find their way to the light.</footer>
-</main>
-
-  <script src="script.js" defer></script>
+  <script src="script.js"></script>
 </body>
 </html>
