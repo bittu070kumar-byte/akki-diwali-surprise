@@ -1,12 +1,31 @@
-
-const revealButton = document.getElementById("revealButton");
+const openButton = document.getElementById("openSurprise");
 const intro = document.getElementById("intro");
 const surprise = document.getElementById("surprise");
-const listenButton = document.getElementById("listenButton");
-const spotifyPlayer = document.getElementById("spotifyPlayer");
 
-// Reveal the gift
-revealButton.addEventListener("click", () => {
+const song = document.getElementById("song");
+const musicToggle = document.getElementById("musicToggle");
+const musicStatus = document.getElementById("musicStatus");
+
+let musicStarted = false;
+
+async function startMusic() {
+  try {
+    song.volume = 0.65;
+    await song.play();
+
+    musicStarted = true;
+    musicToggle.textContent = "Pause song ♡";
+    musicStatus.textContent = "Now playing: Heather — Conan Gray";
+  } catch (error) {
+    musicStarted = false;
+    musicToggle.textContent = "Play song ♡";
+    musicStatus.textContent =
+      "Couldn't start the song. Please check that heather.mp3 is uploaded.";
+    console.error("Audio playback error:", error);
+  }
+}
+
+openButton.addEventListener("click", async () => {
   intro.classList.add("hidden");
   surprise.classList.remove("hidden");
 
@@ -14,33 +33,36 @@ revealButton.addEventListener("click", () => {
     top: 0,
     behavior: "smooth"
   });
+
+  // Start the song directly from the user's button click.
+  await startMusic();
 });
 
-// Show Spotify only after the user taps to listen
-listenButton.addEventListener("click", () => {
-  spotifyPlayer.classList.remove("hidden");
-  listenButton.textContent = "Enjoy the song ♡";
-  listenButton.disabled = true;
-  listenButton.style.opacity = "0.7";
+musicToggle.addEventListener("click", async () => {
+  if (song.paused) {
+    await startMusic();
+  } else {
+    song.pause();
+    musicToggle.textContent = "Continue listening ♡";
+    musicStatus.textContent = "Paused. Pick up where you left off.";
+  }
 });
 
-// Gentle falling snow
-const snowContainer = document.querySelector(".snow");
-const snowSymbols = ["✦", "❄", "·", "✧"];
+song.addEventListener("ended", () => {
+  musicToggle.textContent = "Listen again ♡";
+  musicStatus.textContent = "Finished? You can listen again.";
+});
 
-for (let i = 0; i < 32; i++) {
-  const flake = document.createElement("span");
+song.addEventListener("error", () => {
+  musicStatus.textContent =
+    "Audio file not found. Check that heather.mp3 is in the website's root folder.";
+  musicToggle.textContent = "Song unavailable";
+});
 
-  flake.className = "snowflake";
-  flake.textContent = snowSymbols[
-    Math.floor(Math.random() * snowSymbols.length)
-  ];
+song.addEventListener("play", () => {
+  musicStarted = true;
+});
 
-  flake.style.left = `${Math.random() * 100}%`;
-  flake.style.fontSize = `${8 + Math.random() * 12}px`;
-  flake.style.opacity = `${0.25 + Math.random() * 0.55}`;
-  flake.style.animationDuration = `${9 + Math.random() * 14}s`;
-  flake.style.animationDelay = `${Math.random() * -20}s`;
-
-  snowContainer.appendChild(flake);
-}
+song.addEventListener("pause", () => {
+  musicStarted = false;
+});
