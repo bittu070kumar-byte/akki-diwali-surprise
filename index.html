@@ -1,103 +1,206 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f9e8ed">
   <title>A Little Something for You ♡</title>
+  <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
   <div class="snow" aria-hidden="true"></div>
 
   <main class="page">
     <section class="intro" id="intro">
       <div class="tiny-heart">♡</div>
-      <p class="eyebrow">A LITTLE DECEMBER SURPRISE</p>
-      <h1>Hey, you<span class="pink">.</span></h1>
-      <p class="intro-copy">I have a little something for you.<br>And no, you don't get to guess. Not yet.</p>
-      <button class="main-button" id="revealButton">Open your surprise <span>♡</span></button>
-      <p class="small-note">A tiny surprise, just for you.</p>
+      <p class="eyebrow">A little something, just for you</p>
+      <h1>Hey, you.</h1>
+      <p class="intro-text">
+        I have something for you.<br>
+        And no, you don't get to guess.
+      </p>
+
+      <button class="primary-button" id="openSurprise">
+        Open surprise <span>♡</span>
+      </button>
+
+      <p class="small-note">Go on, tap it. Don't overthink.</p>
     </section>
 
     <section class="surprise hidden" id="surprise">
-      <p class="eyebrow">3RD DECEMBER</p>
-      <h2>This one's <em>for you.</em></h2>
-      <p class="date-line">A little something to make your December warmer.</p>
+      <p class="eyebrow">Made you smile? Good.</p>
+      <h2>This one's for you<span class="pink-dot">.</span></h2>
+      <p class="subtitle">
+        A little something to make your December a bit warmer.
+      </p>
 
-      <div class="gift-card">
+      <div class="gift-stage">
         <div class="sparkle sparkle-one">✦</div>
         <div class="sparkle sparkle-two">✧</div>
-        <svg class="hoodie" viewBox="0 0 360 330" role="img" aria-label="Illustration of a pink hoodie">
+        <div class="sparkle sparkle-three">♡</div>
+
+        <svg class="hoodie" viewBox="0 0 420 440" role="img" aria-label="Illustration of a pink oversized hoodie">
           <defs>
-            <linearGradient id="hoodiePink" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#ffc4d5"/>
-              <stop offset="100%" stop-color="#e98eae"/>
+            <linearGradient id="hoodieBody" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f8c5d4"/>
+              <stop offset="48%" stop-color="#e99db8"/>
+              <stop offset="100%" stop-color="#d77f9f"/>
             </linearGradient>
-            <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
-              <feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#a94f70" flood-opacity=".18"/>
+
+            <linearGradient id="hoodieSleeve" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f5bfd0"/>
+              <stop offset="100%" stop-color="#d982a2"/>
+            </linearGradient>
+
+            <linearGradient id="hoodieHood" x1="0" y1="0" x2="0.8" y2="1">
+              <stop offset="0%" stop-color="#fbd8e2"/>
+              <stop offset="100%" stop-color="#e8a1b9"/>
+            </linearGradient>
+
+            <filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%">
+              <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#a94f70" flood-opacity=".17"/>
             </filter>
           </defs>
+
           <g filter="url(#softShadow)">
-            <path d="M126 70 C130 35 151 20 180 20 C209 20 230 35 234 70 L265 88 L316 130 L280 205 L247 185 L239 300 L121 300 L113 185 L80 205 L44 130 L95 88 Z"
-              fill="url(#hoodiePink)" stroke="#d77f9e" stroke-width="3" stroke-linejoin="round"/>
-            <path d="M126 70 C137 93 154 105 180 105 C206 105 223 93 234 70 C222 51 204 42 180 42 C156 42 138 51 126 70Z"
-              fill="#f7a9c1" stroke="#d77f9e" stroke-width="3"/>
-            <path d="M126 70 C130 111 148 133 180 133 C212 133 230 111 234 70"
-              fill="none" stroke="#d77f9e" stroke-width="3"/>
-            <path d="M160 106 L155 159 M200 106 L205 159" stroke="#b85e80" stroke-width="3" stroke-linecap="round"/>
-            <path d="M142 216 Q180 238 218 216 L214 258 Q180 277 146 258Z"
-              fill="#f5a9c1" stroke="#d77f9e" stroke-width="2.5"/>
-            <path d="M121 300 L239 300" stroke="#d77f9e" stroke-width="4"/>
-            <path d="M51 134 L82 194 M309 134 L278 194" stroke="#f8d0dc" stroke-width="4" opacity=".8"/>
-            <path d="M180 169 C170 158 153 167 160 180 C165 189 180 198 180 198 C180 198 195 189 200 180 C207 167 190 158 180 169Z"
+            <!-- Sleeves -->
+            <path d="M133 125
+              C105 132 86 157 70 190
+              L28 284
+              C22 299 29 312 43 320
+              L76 338
+              C90 346 104 339 111 325
+              L153 248
+              L150 354
+              L270 354
+              L267 248
+              L309 325
+              C316 339 330 346 344 338
+              L377 320
+              C391 312 398 299 392 284
+              L350 190
+              C334 157 315 132 287 125
+              Z"
+              fill="url(#hoodieSleeve)" stroke="#ce7898" stroke-width="2"/>
+
+            <!-- Body -->
+            <path d="M132 126
+              C151 111 174 105 210 105
+              C246 105 269 111 288 126
+              L300 354
+              Q210 370 120 354 Z"
+              fill="url(#hoodieBody)" stroke="#ce7898" stroke-width="2"/>
+
+            <!-- Hood -->
+            <path d="M145 125
+              C145 66 169 34 210 31
+              C251 34 275 66 275 125
+              C260 146 240 156 210 156
+              C180 156 160 146 145 125 Z"
+              fill="url(#hoodieHood)" stroke="#ce7898" stroke-width="2"/>
+
+            <path d="M169 111
+              C174 72 188 54 210 51
+              C232 54 246 72 251 111
+              C239 125 225 132 210 132
+              C195 132 181 125 169 111 Z"
+              fill="#d986a5" opacity=".55"/>
+
+            <!-- Hood seam -->
+            <path d="M210 53 L210 132" stroke="#fbdce5" stroke-width="2" opacity=".8"/>
+
+            <!-- Drawstrings -->
+            <path d="M185 144 C181 175 183 188 180 205" stroke="#fff0f4" stroke-width="4" stroke-linecap="round"/>
+            <path d="M235 144 C239 175 237 188 240 205" stroke="#fff0f4" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="180" cy="207" r="3.5" fill="#fff0f4"/>
+            <circle cx="240" cy="207" r="3.5" fill="#fff0f4"/>
+
+            <!-- Pocket -->
+            <path d="M155 250
+              Q210 266 265 250
+              L257 315
+              Q210 330 163 315 Z"
+              fill="#dc8aa7" stroke="#ca7796" stroke-width="2"/>
+            <path d="M164 257 Q210 272 256 257" fill="none" stroke="#f6c6d6" stroke-width="2"/>
+
+            <!-- Heart embroidery -->
+            <path d="M210 222
+              C199 208 180 215 184 230
+              C187 243 210 255 210 255
+              C210 255 233 243 236 230
+              C240 215 221 208 210 222 Z"
               fill="#fff0f4" opacity=".95"/>
+            <path d="M210 225
+              C201 215 188 220 190 231
+              C192 240 210 250 210 250
+              C210 250 228 240 230 231
+              C232 220 219 215 210 225 Z"
+              fill="#e9a0b8"/>
+
+            <!-- Sleeve cuffs -->
+            <path d="M31 284 L81 310 L67 338 L29 316 Q20 302 31 284 Z"
+              fill="#d17b9b" stroke="#c87595" stroke-width="2"/>
+            <path d="M389 284 L339 310 L353 338 L391 316 Q400 302 389 284 Z"
+              fill="#d17b9b" stroke="#c87595" stroke-width="2"/>
+
+            <!-- Bottom ribbing -->
+            <path d="M120 339 Q210 354 300 339 L301 364 Q210 381 119 364 Z"
+              fill="#d17b9b" stroke="#c87595" stroke-width="2"/>
+            <path d="M145 350 L143 365 M165 353 L164 369 M185 355 L185 371
+              M205 356 L205 372 M225 356 L225 372 M245 354 L246 370
+              M265 351 L267 367 M285 347 L288 363"
+              stroke="#efb3c7" stroke-width="1.5" opacity=".8"/>
           </g>
         </svg>
-        <p class="gift-caption">Something soft, pink &amp; picked with you in mind.</p>
       </div>
 
-      <div class="message">
-        <p class="message-heading">A little note</p>
+      <div class="message-card">
+        <p class="message-heading">A small note for you</p>
         <p>
-          This is for you on 3rd of December. A little something to keep you warm,
-          especially when I'm not around. Wear it whenever you feel like it —
-          and maybe think of me once in a while.
+          This is for you on the 3rd of December.
+          A little something to keep you warm, especially on the days
+          when I'm not around.
+        </p>
+        <p>
+          Wear it whenever you feel like it. And if someone asks where
+          you got it, you can decide how much credit I deserve.
         </p>
         <p class="tease">
-          And yes, this officially gives you permission to steal my hoodies too.
-          Just don't make it a habit. Actually… never mind.
+          Also, I know you might end up stealing my hoodies anyway.
+          So consider this a head start. You're welcome.
         </p>
+        <span class="signature">— someone who thought of you ♡</span>
       </div>
 
       <div class="music-card">
         <div class="music-icon">♫</div>
+
         <div class="music-copy">
           <p class="music-label">A song for the date</p>
           <h3>Heather</h3>
           <p>Conan Gray</p>
         </div>
-        <button class="listen-button" id="listenButton">Tap to listen ♡</button>
-        <div class="spotify-player hidden" id="spotifyPlayer">
-          <iframe
-            title="Heather by Conan Gray on Spotify"
-            src="https://open.spotify.com/embed/track/4xqrdfXkTW4T0RauPLv3WA?utm_source=generator"
-            width="100%"
-            height="152"
-            frameborder="0"
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            loading="lazy">
-          </iframe>
-        </div>
-        <p class="lyric">“I still remember, third of December.”</p>
+
+        <button class="listen-button" id="musicToggle" type="button">
+          Pause song ♡
+        </button>
+
+        <p class="music-status" id="musicStatus">
+          A little soundtrack for your December.
+        </p>
       </div>
 
-      <p class="ending">Happy December 3rd. Stay warm, okay? ♡</p>
+      <p class="ending">That's it. No big speech. Just you, this, and a little warmth. ♡</p>
     </section>
   </main>
+
+  <audio id="song" preload="auto">
+    <source src="heather.mp3" type="audio/mpeg">
+  </audio>
 
   <script src="script.js"></script>
 </body>
